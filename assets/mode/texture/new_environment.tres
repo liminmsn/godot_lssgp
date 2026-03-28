@@ -1,0 +1,18 @@
+[gd_resource type="Environment" format=3 uid="uid://bsjw2mfufbesd"]
+
+[ext_resource type="Texture2D" uid="uid://q034fnytswhn" path="res://assets/goegap_road_4k.hdr" id="1_igevt"]
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_7pofs"]
+panorama = ExtResource("1_igevt")
+
+[sub_resource type="Sky" id="Sky_ff5cd"]
+sky_material = SubResource("PanoramaSkyMaterial_7pofs")
+
+[resource]
+background_mode = 2
+sky = SubResource("Sky_ff5cd")
+ssao_enabled = true
+ssil_enabled = true
+volumetric_fog_enabled = true
+volumetric_fog_emission = Color(0.5439912, 0.5534228, 0.43338987, 1)
+adjustment_enabled = true

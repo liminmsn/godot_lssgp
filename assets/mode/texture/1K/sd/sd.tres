@@ -1,0 +1,36 @@
+[gd_resource type="PlaneMesh" format=3 uid="uid://dvvfctkuu284e"]
+
+[ext_resource type="Texture2D" uid="uid://wv6l4jrcp25j" path="res://assets/mode/texture/1K/sd/GroundDirtRocky020_AO_1K.jpg" id="1_qm6p3"]
+[ext_resource type="Texture2D" uid="uid://dyn746v270wd7" path="res://assets/mode/texture/1K/sd/GroundDirtRocky020_COL_1K.jpg" id="3_gpwfm"]
+[ext_resource type="Texture2D" uid="uid://bavqqeksbsqxu" path="res://assets/mode/texture/1K/sd/GroundDirtRocky020_NRM_1K.jpg" id="6_3fory"]
+
+[sub_resource type="VisualShaderNodeTexture" id="VisualShaderNodeTexture_cxiaq"]
+output_port_for_preview = 0
+texture = ExtResource("1_qm6p3")
+
+[sub_resource type="VisualShaderNodeTexture" id="VisualShaderNodeTexture_8okab"]
+texture = ExtResource("3_gpwfm")
+
+[sub_resource type="VisualShaderNodeTexture" id="VisualShaderNodeTexture_77cpj"]
+texture = ExtResource("6_3fory")
+
+[sub_resource type="VisualShaderNodeFloatConstant" id="VisualShaderNodeFloatConstant_ivmx3"]
+constant = 1.0
+
+[sub_resource type="VisualShader" id="VisualShader_h6jea"]
+nodes/fragment/2/node = SubResource("VisualShaderNodeTexture_cxiaq")
+nodes/fragment/2/position = Vector2(-113.089905, 745.6398)
+nodes/fragment/4/node = SubResource("VisualShaderNodeTexture_8okab")
+nodes/fragment/4/position = Vector2(-68.326904, -83.98239)
+nodes/fragment/7/node = SubResource("VisualShaderNodeTexture_77cpj")
+nodes/fragment/7/position = Vector2(-547.0783, 844.8005)
+nodes/fragment/8/node = SubResource("VisualShaderNodeFloatConstant_ivmx3")
+nodes/fragment/8/position = Vector2(81.30977, 291.0383)
+nodes/fragment/connections = PackedInt32Array(4, 0, 0, 0, 2, 0, 0, 6, 7, 0, 0, 8, 8, 0, 0, 2, 8, 0, 0, 7)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_qs8km"]
+render_priority = 0
+shader = SubResource("VisualShader_h6jea")
+
+[resource]
+material = SubResource("ShaderMaterial_qs8km")

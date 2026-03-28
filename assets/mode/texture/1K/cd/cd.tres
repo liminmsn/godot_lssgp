@@ -1,0 +1,45 @@
+[gd_resource type="PlaneMesh" format=3 uid="uid://c877p0gnmtrph"]
+
+[ext_resource type="Texture2D" uid="uid://drmqasdfubcon" path="res://assets/mode/texture/1K/cd/Poliigon_GrassPatchyGround_4585_AmbientOcclusion.jpg" id="1_tr0q3"]
+[ext_resource type="Texture2D" uid="uid://bge6a0pwqg5l6" path="res://assets/mode/texture/1K/cd/Poliigon_GrassPatchyGround_4585_BaseColor.jpg" id="2_fvlb7"]
+[ext_resource type="Texture2D" uid="uid://dfmm2ov7ypjee" path="res://assets/mode/texture/1K/cd/Poliigon_GrassPatchyGround_4585_Metallic.jpg" id="3_ur1k4"]
+[ext_resource type="Texture2D" uid="uid://dogi58o00435c" path="res://assets/mode/texture/1K/cd/Poliigon_GrassPatchyGround_4585_Normal.png" id="4_jylsx"]
+[ext_resource type="Texture2D" uid="uid://da0j12qk0iaej" path="res://assets/mode/texture/1K/cd/Poliigon_GrassPatchyGround_4585_Roughness.jpg" id="5_cjaro"]
+
+[sub_resource type="VisualShaderNodeTexture" id="VisualShaderNodeTexture_p37ka"]
+expanded_output_ports = [0]
+texture = ExtResource("1_tr0q3")
+
+[sub_resource type="VisualShaderNodeTexture" id="VisualShaderNodeTexture_8qnp7"]
+texture = ExtResource("2_fvlb7")
+
+[sub_resource type="VisualShaderNodeTexture" id="VisualShaderNodeTexture_62ync"]
+expanded_output_ports = [0]
+texture = ExtResource("3_ur1k4")
+
+[sub_resource type="VisualShaderNodeTexture" id="VisualShaderNodeTexture_q0ucy"]
+texture = ExtResource("4_jylsx")
+
+[sub_resource type="VisualShaderNodeTexture" id="VisualShaderNodeTexture_ese1o"]
+expanded_output_ports = [0]
+texture = ExtResource("5_cjaro")
+
+[sub_resource type="VisualShader" id="VisualShader_88fog"]
+nodes/fragment/2/node = SubResource("VisualShaderNodeTexture_p37ka")
+nodes/fragment/2/position = Vector2(-60, 50)
+nodes/fragment/3/node = SubResource("VisualShaderNodeTexture_8qnp7")
+nodes/fragment/3/position = Vector2(-60, 410)
+nodes/fragment/4/node = SubResource("VisualShaderNodeTexture_62ync")
+nodes/fragment/4/position = Vector2(-52.915916, 722.6909)
+nodes/fragment/5/node = SubResource("VisualShaderNodeTexture_q0ucy")
+nodes/fragment/5/position = Vector2(-50, 1080)
+nodes/fragment/6/node = SubResource("VisualShaderNodeTexture_ese1o")
+nodes/fragment/6/position = Vector2(-50, 1380)
+nodes/fragment/connections = PackedInt32Array(3, 0, 0, 0, 4, 4, 0, 2, 5, 0, 0, 8, 6, 4, 0, 3, 2, 4, 0, 6)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_45af7"]
+render_priority = 0
+shader = SubResource("VisualShader_88fog")
+
+[resource]
+material = SubResource("ShaderMaterial_45af7")
